@@ -11,17 +11,25 @@
  */
 public class Solution {
     public boolean hasCycle(ListNode head) {
-
-        ListNode tmp=head;
-        HashSet<ListNode> hs=new HashSet<>();
         
-        while (tmp!=null) {
+
+        ListNode slw,fs;
+
+        slw=fs=head;
+
+        while(fs!=null && fs.next!=null)
+        {
             
-            if(hs.add(tmp)==false)
+            
+
+
+            slw=slw.next;
+            fs=fs.next.next;
+
+
+            if(fs==slw)
                 return true;
-            
-            tmp=tmp.next;
-            
+
         }
 
         return false;
