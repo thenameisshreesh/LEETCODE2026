@@ -9,7 +9,7 @@
  * }
  */
 class Solution {
-    public boolean isPalindrome(ListNode head) {
+    /*public boolean isPalindrome(ListNode head) {
     
         ArrayList<Integer> ll=new ArrayList<>();
 
@@ -47,5 +47,54 @@ class Solution {
 
         return true;
     
+    }*/
+
+
+    //standard approach!
+
+    public boolean isPalindrome(ListNode head) {
+
+
+        ListNode slw=head;
+        ListNode fs=head;
+        ListNode prev=null;
+
+        while(fs!=null && fs.next!=null)
+        {
+
+            
+            slw=slw.next;
+            fs=fs.next.next;
+
+
+        }
+
+        ListNode curr=slw;
+
+        while (curr!=null) {
+            
+            ListNode nxt=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=nxt;
+
+        }
+
+        ListNode sec=prev;
+        ListNode fir=head;
+
+        while (sec!=null) {
+            
+            if(fir.val!=sec.val)
+                return  false;
+           
+
+            fir=fir.next;
+            sec=sec.next;
+
+        }
+
+
+        return true;
     }
 }
