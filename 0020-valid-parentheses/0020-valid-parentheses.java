@@ -1,5 +1,5 @@
 class Solution {
-   public boolean isValid(String s) {
+   /*public boolean isValid(String s) {
     
         Stack<Character> ans=new Stack<>(); 
         
@@ -46,6 +46,61 @@ class Solution {
         else
             return false;
         
+    }*/
+
+    //att2
+
+    public boolean isValid(String s) {
+
+        
+
+        char[] arr=s.toCharArray();
+
+        Stack<Character> st=new Stack<>();
+
+
+        int i=0;
+
+        while (i<arr.length) {
+            
+
+           
+
+            if(arr[i]=='(' || arr[i]=='[' || arr[i]=='{')
+                st.push(arr[i]);
+            else
+            {
+
+                if(st.isEmpty()==true && (arr[i]==')' || arr[i]==']' || arr[i]=='}'))
+                    return false;
+
+                if(arr[i]==')' && st.peek()=='(')
+                    st.pop();
+                else if(arr[i]==']' && st.peek()=='[')
+                    st.pop();
+                else if(arr[i]=='}' && st.peek()=='{')
+                    st.pop();
+                else
+                    return false;
+
+
+            }
+
+            i++;
+
+
+        }
+
+        if(st.isEmpty())
+            return true;
+        else
+            return false;
+
+        
+
+
+
+
     }
 
 
