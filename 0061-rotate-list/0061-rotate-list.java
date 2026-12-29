@@ -57,7 +57,7 @@ class Solution {
     //o(n^2)
 
 
-    public ListNode rotateRight(ListNode head, int k) {
+    /*public ListNode rotateRight(ListNode head, int k) {
     
 
         if(head==null)
@@ -104,6 +104,51 @@ class Solution {
 
         return head;
 
+
+    }*/
+
+
+    //optimal
+
+    public ListNode rotateRight(ListNode head, int k) {
+
+        if(head==null)
+            return null;
+
+        if(head.next==null)
+            return head;
+
+
+
+        ListNode tmp=head,prev=new ListNode(0);
+
+        prev.next=tmp;
+        int len=0;
+
+        while (tmp!=null) {
+            prev=tmp;
+            tmp=tmp.next;
+            len++;
+        }
+
+        prev.next=head;
+        
+
+        tmp=head;
+        k=k%len;
+
+        int newLL=len-k;
+
+        for(int i=1;i<=newLL;i++)
+        {
+            prev=tmp;
+            tmp=tmp.next;
+        }
+
+        prev.next=null;
+        
+
+        return tmp;
 
     }
 
