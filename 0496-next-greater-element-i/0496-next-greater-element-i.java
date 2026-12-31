@@ -1,5 +1,84 @@
 class Solution {
-   public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+
+
+    //brute force
+
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+
+        int ans[]=new int[nums1.length];
+
+        HashMap<Integer,Integer> hs=new HashMap<>();
+
+
+       for(int i=0;i<nums2.length;i++)
+       {
+            hs.put(nums2[i],i);
+       }
+
+
+       int se=0;
+       int sei[]=new int[nums1.length];
+
+       for(int i=0;i<nums1.length;i++)
+       {
+
+            se=nums1[i];
+            sei[i]=hs.get(se);
+
+       }
+
+      
+       boolean flg=false;
+
+        for(int i=0;i<nums1.length;i++)
+        {
+
+            int findIndex=sei[i];
+
+            int find=nums2[findIndex];
+
+            flg=false;
+
+            for(int j=findIndex+1;j<nums2.length;j++)
+            {
+
+                if(nums2[j]>find){
+                    ans[i]=nums2[j];
+                    flg=true;
+                    break;
+                }
+                else
+                    continue;
+
+            }
+
+            if(flg==false)
+                ans[i]=-1;
+
+
+        }
+
+        return ans;
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   /*public int[] nextGreaterElement(int[] nums1, int[] nums2) {
 
 
        int ans[]=new int[nums1.length];
@@ -49,5 +128,5 @@ class Solution {
 
         return ans;
 
-    }
+    }*/
 }
