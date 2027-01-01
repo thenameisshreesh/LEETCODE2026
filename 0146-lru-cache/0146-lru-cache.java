@@ -46,15 +46,14 @@ public class LRUCache {
             return -1;
         
         Node create=hs.get(key);
-        int ans=create.val;
 
-        hs.remove(key);
+        
         delNode(create);
         addNode(create);
 
-        hs.put(key,create);
+        hs.getOrDefault(key, create);
 
-        return ans;
+        return create.val;
         
     }
     
